@@ -14,7 +14,7 @@
 | C-F05-04 | POST com campos inválidos, evento indisponível ou lotação esgotada, isoladamente. | Erros na ordem e formato fixos: 422 `invalid_request`, 404 `event_not_available`, 409 `sold_out` (R02, R07). |
 | C-F05-05 | GET válido e inválido em `/tickets/{id}`. | Cinco campos definidos no brief ou 404 `ticket_not_found`; atende ingresso dos dois canais (R09). |
 | C-F05-06 | Comprar via API, ver painel/check-in/cancelamento e conferir `Meus ingressos`. | Conta para lotação/operação e não fica vinculada a participante (R12). |
-| C-F05-07 | Executar suíte da API e os gates. | `./scripts/gates.sh` passa. |
+| C-F05-07 | Executar `tests/integration/partner-api.test.ts` e `cross-channel.test.ts` na pilha Compose. | Suítes específicas da API e integração de canal passam; o gate global está registrado separadamente. |
 
 ## Mapeamento PRD
 

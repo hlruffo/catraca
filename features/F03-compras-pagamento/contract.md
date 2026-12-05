@@ -15,7 +15,7 @@ Clone na branch avaliada, Docker Compose v2+ e Node LTS. Execute `./scripts/up.s
 | C-F03-05 | Informar cartão diferente de 16 dígitos e inspecionar pagamento persistido. | Rejeição antes de criar ingresso; somente token mascarado persistido. |
 | C-F03-06 | Cancelar evento com pagamento pendente lento e esperar resultado tardio. | Ingresso segue `cancelled`/`refunded`; worker registra `ignored_late` (R11). |
 | C-F03-07 | Comprar em ambos canais e consultar ticket. | Código único; mesmo serviço `purchaseTicket`; canais compartilham lotação (R09). |
-| C-F03-08 | Executar suíte automatizada. | `./scripts/gates.sh` passa unitários, integração e concorrência. |
+| C-F03-08 | Executar testes unitários de tickets/cartões/gateway, integração de cancelamento/canais e teste de concorrência na pilha Compose. | As suítes específicas de compra e pagamento passam; o gate global é registrado separadamente em `docs/fluxo-avaliador.md`. |
 
 ## Mapeamento PRD
 

@@ -14,7 +14,7 @@ Clone na branch avaliada; Docker Compose v2+ e Node LTS. Inicie com `./scripts/u
 | C-F02-04 | Abrir `/organizer/events/{id}` após criação. | Endereço próprio reúne edição, publicação, cancelamento, check-in e painel (R04). |
 | C-F02-05 | Cancelar publicado; tentar listar, comprar, editar e republicar. | Sai da vitrine/API; não vende nem pode ser editado/republicado (R11). |
 | C-F02-06 | Com sessão de B acessar lista, detalhe e operações sobre evento de A. | Lista não contém o evento; detalhe/operações dão 404 sem dados (R13). |
-| C-F02-07 | Executar a suíte integrada de eventos e dependências. | `./scripts/gates.sh` conclui sem falhas. |
+| C-F02-07 | Executar `tests/integration/evaluator-flow.test.ts` e `access-control.test.ts` no ambiente Compose. | Suítes de eventos e autorização passam; não depende do gate global de artefatos. |
 
 ## Mapeamento PRD
 
