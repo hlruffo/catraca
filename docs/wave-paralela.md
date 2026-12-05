@@ -1,16 +1,17 @@
 # Registro da wave paralela
 
-## Situação comprovada neste checkout
+## Situação publicada
 
-No início desta execução, o histórico disponível continha somente o commit-base `075cf83` (`docs: add implementation plan`) e `2af2403` (`chore: initialize Catraca`), sem branches locais de feature, commits integrados de F01/F02 ou PRs registrados. As mudanças atuais foram commitadas localmente na `main`; não foram criadas branches separadas de feature. Portanto, o requisito de uma wave integrada por PRs reais **não está comprovado nem concluído**.
+A Wave 1 foi publicada no GitHub com branches distintas e PRs reais. Os PRs foram integrados na `main` na ordem F01, F02 e integração final. Os branches continuam publicados para preservar a evidência.
 
-O PRD define a Wave 1 planejada como F01 + F02 em branches separadas. Não atribuí commits ou URLs de PR que não existem no histórico. Abrir PRs exige publicar branches no GitHub; nenhuma publicação foi feita nesta execução.
+| Feature/wave | Branch | PR | Commit-base da branch | Estado |
+|---|---|---|---|---|
+| F01 — Identidade e base do MVP | `wave/f01-identidade` | [PR #1](https://github.com/hlruffo/catraca/pull/1) | `fac28c1` | merged |
+| F02 — Eventos e contratos cross-feature | `wave/f02-eventos` | [PR #2](https://github.com/hlruffo/catraca/pull/2) | `44b9021` | merged |
+| Integração final e gates | `wave/f03-integracao-final` | [PR #3](https://github.com/hlruffo/catraca/pull/3) | `4692255` | merged |
 
-| Feature planejada | Branch/commit/PR | Estado |
-|---|---|---|
-| F01 — Identidade e acesso | Sem branch/commit/PR no histórico disponível | Não comprovado |
-| F02 — Eventos e gestão | Sem branch/commit/PR no histórico disponível | Não comprovado |
+Os PRs preservam os commits e as branches no GitHub. A ordem de merge foi PR #1, PR #2 e PR #3; a `main` remota atual é o merge da integração final.
 
-## Para concluir esse requisito
+## Observação de rastreabilidade
 
-Criar branches distintas da main para F01 e F02, registrar commits separados feitos com sobreposição temporal e abrir PRs contra o repositório remoto. Atualizar esta tabela e README com URLs verificáveis após essa operação.
+A implementação funcional foi construída inicialmente em commits locais e depois publicada em branches distintas para manter os artefatos e a revisão visíveis no GitHub. Não são atribuídos agentes ou trabalhos paralelos que não tenham evidência no histórico; a tabela acima contém somente URLs e SHAs verificáveis.

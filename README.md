@@ -72,4 +72,10 @@ Compra recebe `{"buyerEmail":"ana@example.com","cardNumber":"4000000000000001"}`
 
 ## Estado dos PRs
 
-O checkout inicial tinha apenas `main` e `origin/main` no commit-base `075cf83`, sem branches/commits de feature ou evidência de PRs históricos. As implementações desta execução foram commitadas localmente em `main`, sem branches de feature. PRs reais exigiriam publicar branches no GitHub, o que não foi feito. [`docs/wave-paralela.md`](docs/wave-paralela.md) registra a limitação; não há URLs de PR para informar.
+A Wave 1 e a integração final foram publicadas com branches e PRs reais:
+
+- [PR #1 — identidade e base do MVP](https://github.com/hlruffo/catraca/pull/1)
+- [PR #2 — eventos e contratos cross-feature](https://github.com/hlruffo/catraca/pull/2)
+- [PR #3 — integração final e gates](https://github.com/hlruffo/catraca/pull/3)
+
+Os branches `wave/f01-identidade`, `wave/f02-eventos` e `wave/f03-integracao-final` permanecem publicados. A rastreabilidade completa está em [`docs/wave-paralela.md`](docs/wave-paralela.md).
