@@ -159,7 +159,9 @@ describe('harness — invariante de lotação em todos os eventos', () => {
         return rows[0] ?? null;
       },
       (row) => row?.status === 'done',
-      { timeoutMs: 20_000, label: 'job do cartão lento concluir' },
+      // The default gateway takes up to 40s; gates use the fast profile, but
+      // running this integration suite against the product stack must work too.
+      { timeoutMs: 45_000, label: 'job do cartão lento concluir' },
     );
 
     assert.equal(job?.gateway_result, 'approved', 'o gateway aprovou, como manda a tabela');

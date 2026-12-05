@@ -72,4 +72,4 @@ Compra recebe `{"buyerEmail":"ana@example.com","cardNumber":"4000000000000001"}`
 
 ## Estado dos PRs
 
-Este checkout tem apenas `main` e `origin/main` no commit-base `075cf83`; não contém branches/commits de features ou evidência de PRs históricos. PRs reais exigiriam publicar branches no GitHub, o que não foi feito. [`docs/wave-paralela.md`](docs/wave-paralela.md) registra a limitação; não há URLs de PR para informar.
+O checkout inicial tinha apenas `main` e `origin/main` no commit-base `075cf83`, sem branches/commits de feature ou evidência de PRs históricos. As implementações desta execução foram commitadas localmente em `main`, sem branches de feature. PRs reais exigiriam publicar branches no GitHub, o que não foi feito. [`docs/wave-paralela.md`](docs/wave-paralela.md) registra a limitação; não há URLs de PR para informar.
