@@ -2,7 +2,7 @@
 
 ## Situação comprovada neste checkout
 
-O histórico disponível contém somente o commit-base `075cf83` (`docs: add implementation plan`) e `2af2403` (`chore: initialize Catraca`). Há apenas `main` e `origin/main`; não existem branches locais de feature, commits integrados de F01/F02 ou PRs registrados. Portanto, o requisito de uma wave integrada por PRs reais **não está comprovado nem concluído**.
+No início desta execução, o histórico disponível continha somente o commit-base `075cf83` (`docs: add implementation plan`) e `2af2403` (`chore: initialize Catraca`), sem branches locais de feature, commits integrados de F01/F02 ou PRs registrados. As mudanças atuais foram commitadas localmente na `main`; não foram criadas branches separadas de feature. Portanto, o requisito de uma wave integrada por PRs reais **não está comprovado nem concluído**.
 
 O PRD define a Wave 1 planejada como F01 + F02 em branches separadas. Não atribuí commits ou URLs de PR que não existem no histórico. Abrir PRs exige publicar branches no GitHub; nenhuma publicação foi feita nesta execução.
 

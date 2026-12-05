@@ -1,0 +1,43 @@
+{
+  "project": "catraca",
+  "branch": "main",
+  "status": "done",
+  "features": {
+    "F01": {
+      "status": "done",
+      "latestEvaluation": "features/F01-identidade/evaluations/2026-12-04-fac28c1.md"
+    },
+    "F02": {
+      "status": "done",
+      "latestEvaluation": "features/F02-eventos/evaluations/2026-12-04-3a1ff8f.md"
+    },
+    "F03": {
+      "status": "done",
+      "latestEvaluation": "features/F03-compras-pagamento/evaluations/2026-12-04-44b9021.md"
+    },
+    "F04": {
+      "status": "done",
+      "latestEvaluation": "features/F04-checkin-painel/evaluations/2026-12-04-44b9021.md"
+    },
+    "F05": {
+      "status": "done",
+      "latestEvaluation": "features/F05-api-parceiros/evaluations/2026-12-04-3a1ff8f.md"
+    },
+    "F06": {
+      "status": "done",
+      "latestEvaluation": "features/F06-harness-integracao/evaluations/2026-12-04-44b9021.md"
+    }
+  },
+  "waves": {
+    "wave-0": "done",
+    "wave-1": "not-published",
+    "wave-2": "done",
+    "wave-3": "done",
+    "wave-4": "done"
+  },
+  "integration": {
+    "lastRun": "2026-12-04",
+    "status": "passed-in-local-compose",
+    "note": "A wave paralela não foi publicada como PR; a limitação está registrada em docs/wave-paralela.md."
+  }
+}
