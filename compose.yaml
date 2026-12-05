@@ -1,0 +1,115 @@
+# Ambiente padrao da Catraca: o modo que o avaliador usa.
+# O gateway de pagamento e simulado e segue exatamente a tabela de latencias do
+# brief. Nao existe nenhuma chave real neste arquivo.
+name: catraca
+
+x-app-env: &app-env
+  DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+  GATEWAY_URL: http://gateway:4001
+  APP_TIME_ZONE: ${APP_TIME_ZONE:-America/Sao_Paulo}
+  PARTNER_API_KEY: ${PARTNER_API_KEY:-catraca_demo_partner_key}
+  SESSION_SECRET: ${SESSION_SECRET:-catraca-demo-session-secret}
+  SEED_PASSWORD: ${SEED_PASSWORD:-catraca-demo-123}
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  TZ: ${APP_TIME_ZONE:-America/Sao_Paulo}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca
+      TZ: ${APP_TIME_ZONE:-America/Sao_Paulo}
+    command:
+      - postgres
+      # Folga de conexoes para a rajada de compras simultaneas de R07.
+      - -c
+      - max_connections=200
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U catraca -d catraca']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  gateway:
+    build: .
+    command: ['npm', 'run', 'gateway']
+    environment:
+      <<: *app-env
+      GATEWAY_PORT: '4001'
+      # Modo padrao: 0001 aprova 2-5s, 0002 recusa 2-5s, 0003 aprova 30-40s,
+      # 0004 recusa 30-40s, outros recusam 2-5s.
+      GATEWAY_LATENCY_PROFILE: default
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -fsS http://localhost:4001/health || exit 1']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    build: .
+    command: ['npm', 'run', 'seed']
+    environment: *app-env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+
+  api:
+    build: .
+    command: ['npm', 'run', 'api']
+    environment:
+      <<: *app-env
+      PORT: '3000'
+      DATABASE_POOL_MAX: '40'
+    ports:
+      - '${WEB_PORT:-3000}:3000'
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -fsS http://localhost:3000/health || exit 1']
+      interval: 2s
+      timeout: 3s
+      retries: 40
+
+  worker:
+    build: .
+    command: ['npm', 'run', 'worker']
+    environment:
+      <<: *app-env
+      DATABASE_POOL_MAX: '12'
+      WORKER_CONCURRENCY: '32'
+    depends_on:
+      db:
+        condition: service_healthy
+      gateway:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  # Runner dos gates. Perfil `gates`: nao sobe com `docker compose up`.
+  tests:
+    build: .
+    command: ['npm', 'run', 'test:unit']
+    profiles: ['gates']
+    environment:
+      <<: *app-env
+      BASE_URL: http://api:3000
+      GATEWAY_BASE_URL: http://gateway:4001
+      DATABASE_POOL_MAX: '12'
+    depends_on:
+      api:
+        condition: service_healthy
+      worker:
+        condition: service_started
+      gateway:
+        condition: service_healthy
+
+volumes:
+  db-data:

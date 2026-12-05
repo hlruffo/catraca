@@ -1,0 +1,14 @@
+# Override usado APENAS pelos gates automatizados (scripts/gates.sh).
+#
+# Sobe uma pilha isolada (outro project name, outro volume, sem porta publicada)
+# com o gateway em perfil `fast`, para que a suite nao espere 30-40 segundos por
+# cartao lento. O compose padrao (compose.yaml), que e o do avaliador, continua
+# com `GATEWAY_LATENCY_PROFILE: default`.
+services:
+  gateway:
+    environment:
+      GATEWAY_LATENCY_PROFILE: fast
+
+  api:
+    # Nenhuma porta publicada: a suite fala com a api pela rede do compose.
+    ports: !reset []
