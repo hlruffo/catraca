@@ -25,7 +25,7 @@ function decode(raw: string): Payload | null {
   try {
     const payload = JSON.parse(Buffer.from(body, 'base64url').toString('utf8')) as Payload;
     if (typeof payload.uid !== 'string' || typeof payload.exp !== 'number') return null;
-    if (payload.exp * 1000 < Date.now()) return null;
+    if (payload.exp * 1000 <= Date.now()) return null;
     return payload;
   } catch {
     return null;
