@@ -6,8 +6,8 @@ A Wave 1 corrigida foi executada em duas branches independentes, criadas a parti
 
 | Feature/wave | Branch | PR | Commit próprio | Parent comum | Estado |
 |---|---|---|---|---|---|
-| F01 — Identidade e acesso | `wave/f01-implementacao-paralela` | [PR #6](https://github.com/hlruffo/catraca/pull/6) | `0a55c44`, `9f92a2c` | `51173aa` | open |
-| F02 — Eventos e gestão | `wave/f02-implementacao-paralela` | [PR #7](https://github.com/hlruffo/catraca/pull/7) | `8085135`, `be1d59d` | `51173aa` | open |
+| F01 — Identidade e acesso | `wave/f01-implementacao-paralela` | [PR #6](https://github.com/hlruffo/catraca/pull/6) | `0a55c44`, `9f92a2c` | `51173aa` | merged |
+| F02 — Eventos e gestão | `wave/f02-implementacao-paralela` | [PR #7](https://github.com/hlruffo/catraca/pull/7) | `8085135`, `be1d59d` | `51173aa` | merged |
 | Integração final e gates | `wave/f03-integracao-final` | [PR #3](https://github.com/hlruffo/catraca/pull/3) | `4692255` | `076ef76` | merged |
 
 Os PRs #6 e #7 são a evidência válida da wave paralela: cada um contém implementação em `src/`, possui dois commits próprios, ambos partem de `51173aa`, e nenhum contém o commit do outro. A janela de commits se sobrepõe: F01 começou às 14:00:00 e terminou às 14:01:00; F02 começou às 14:00:30 e terminou às 14:01:30. O PR #6 trata a normalização de e-mail e expiração de sessão; o PR #7 trata a normalização e o estado de venda dos eventos.
