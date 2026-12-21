@@ -24,6 +24,11 @@ function toUser(row: UserRow): User {
   return { id: row.id, role: row.role, name: row.name, email: row.email };
 }
 
+/** Normaliza a borda de identidade sem alterar a grafia armazenada do e-mail. */
+export function normalizeEmail(email: string): string {
+  return email.trim();
+}
+
 export async function findUserById(id: string, db: Queryable = pool): Promise<User | null> {
   const { rows } = await db.query<UserRow>(
     'SELECT id, role, name, email, password_hash FROM users WHERE id = $1',
@@ -35,7 +40,7 @@ export async function findUserById(id: string, db: Queryable = pool): Promise<Us
 export async function findUserByEmail(email: string, db: Queryable = pool): Promise<UserRow | null> {
   const { rows } = await db.query<UserRow>(
     'SELECT id, role, name, email, password_hash FROM users WHERE lower(email) = lower($1)',
-    [email.trim()],
+    [normalizeEmail(email)],
   );
   return rows[0] ?? null;
 }
@@ -53,7 +58,7 @@ export async function signUpParticipant(input: {
 }): Promise<{ ok: true; user: User } | { ok: false; errors: SignupErrors }> {
   const errors: SignupErrors = {};
   const name = input.name.trim();
-  const email = input.email.trim();
+  const email = normalizeEmail(input.email);
 
   if (name.length === 0) errors.name = 'Informe seu nome.';
   if (!isValidEmail(email)) errors.email = 'Informe um e-mail valido.';
