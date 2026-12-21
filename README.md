@@ -72,10 +72,9 @@ Compra recebe `{"buyerEmail":"ana@example.com","cardNumber":"4000000000000001"}`
 
 ## Estado dos PRs
 
-A Wave 1 e a integração final foram publicadas com branches e PRs reais:
+A Wave 1 corrigida foi implementada em branches independentes, a partir do mesmo parent `076ef76`, e integrada por PRs separados:
 
-- [PR #1 — identidade e base do MVP](https://github.com/hlruffo/catraca/pull/1)
-- [PR #2 — eventos e contratos cross-feature](https://github.com/hlruffo/catraca/pull/2)
-- [PR #3 — integração final e gates](https://github.com/hlruffo/catraca/pull/3)
+- [PR #4 — F01 identidade em branch paralela](https://github.com/hlruffo/catraca/pull/4) — branch `wave/f01-identidade-paralela`, commit `36d1761`;
+- [PR #5 — F02 eventos em branch paralela](https://github.com/hlruffo/catraca/pull/5) — branch `wave/f02-eventos-paralela`, commit `6d02d2d`.
 
-Os branches `wave/f01-identidade`, `wave/f02-eventos` e `wave/f03-integracao-final` permanecem publicados. A rastreabilidade completa está em [`docs/wave-paralela.md`](docs/wave-paralela.md).
+Os PRs #4 e #5 não compartilham commits entre si: ambos partem de `076ef76` e cada um traz um commit próprio. Os PRs históricos #1 e #2 permanecem no GitHub, mas não são usados como prova da wave paralela porque o PR #2 incorporava o commit `fac28c1` do PR #1. A rastreabilidade completa e a justificativa estão em [`docs/wave-paralela.md`](docs/wave-paralela.md).

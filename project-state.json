@@ -38,6 +38,6 @@
   "integration": {
     "lastRun": "2026-12-04",
     "status": "passed-in-local-compose",
-    "note": "A wave paralela não foi publicada como PR; a limitação está registrada em docs/wave-paralela.md."
+    "note": "A Wave 1 corrigida foi publicada em branches paralelas independentes: PR #4 para F01 e PR #5 para F02, ambos com parent comum 076ef76 e commits próprios."
   }
 }
