@@ -3,6 +3,7 @@ import { pool, withTransaction, type Queryable } from '../db/pool.ts';
 import { newEventId } from '../domain/ids.ts';
 import {
   capacityChangeIsAllowed,
+  isOnSale,
   validateEventInput,
   type EventInputErrors,
   type EventRecord,
@@ -130,7 +131,7 @@ export async function listEventsOnSale(): Promise<EventWithSeats[]> {
 
 export async function getEventOnSale(id: string): Promise<EventWithSeats | null> {
   const event = await getEventById(id);
-  if (!event || event.status !== 'published') return null;
+  if (!event || !isOnSale(event)) return null;
   return withSeats(event, pool);
 }
 
