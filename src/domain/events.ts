@@ -25,6 +25,11 @@ export function isOnSale(event: Pick<EventRecord, 'status'>): boolean {
   return event.status === 'published';
 }
 
+/** Normaliza os campos textuais do evento antes da validação/persistência. */
+export function normalizeEventText(value: string): string {
+  return value.trim().replace(/\s+/g, ' ');
+}
+
 export type EventInputErrors = Partial<Record<'name' | 'startsAt' | 'venue' | 'capacity' | 'priceCents', string>>;
 
 export type ValidatedEventInput = {
@@ -53,11 +58,11 @@ export function validateEventInput(
 ): { ok: true; value: ValidatedEventInput } | { ok: false; errors: EventInputErrors } {
   const errors: EventInputErrors = {};
 
-  const name = input.name.trim();
+  const name = normalizeEventText(input.name);
   if (name.length === 0) errors.name = 'Informe o nome do evento.';
   else if (name.length > 160) errors.name = 'O nome deve ter no maximo 160 caracteres.';
 
-  const venue = input.venue.trim();
+  const venue = normalizeEventText(input.venue);
   if (venue.length === 0) errors.venue = 'Informe o local do evento.';
   else if (venue.length > 160) errors.venue = 'O local deve ter no maximo 160 caracteres.';
 
