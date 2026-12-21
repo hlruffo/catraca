@@ -5,7 +5,7 @@
   "features": {
     "F01": {
       "status": "done",
-      "latestEvaluation": "features/F01-identidade/evaluations/2026-12-04-fac28c1.md"
+      "latestEvaluation": "features/F01-identidade/evaluations/2026-12-04-3a1ff8f.md"
     },
     "F02": {
       "status": "done",
@@ -25,7 +25,7 @@
     },
     "F06": {
       "status": "done",
-      "latestEvaluation": "features/F06-harness-integracao/evaluations/2026-12-04-44b9021.md"
+      "latestEvaluation": "features/F06-harness-integracao/evaluations/2026-12-04-3a1ff8f.md"
     }
   },
   "waves": {
