@@ -72,9 +72,9 @@ Compra recebe `{"buyerEmail":"ana@example.com","cardNumber":"4000000000000001"}`
 
 ## Estado dos PRs
 
-A Wave 1 corrigida foi implementada em branches independentes, a partir do mesmo parent `076ef76`, e integrada por PRs separados:
+A Wave 1 corrigida foi implementada em branches independentes, a partir do mesmo parent `51173aa`, com implementação de produção e commits intercalados:
 
-- [PR #4 — F01 identidade em branch paralela](https://github.com/hlruffo/catraca/pull/4) — branch `wave/f01-identidade-paralela`, commit `36d1761`;
-- [PR #5 — F02 eventos em branch paralela](https://github.com/hlruffo/catraca/pull/5) — branch `wave/f02-eventos-paralela`, commit `6d02d2d`.
+- [PR #6 — F01 identidade em branch paralela](https://github.com/hlruffo/catraca/pull/6) — branch `wave/f01-implementacao-paralela`, commits `0a55c44` e `9f92a2c`;
+- [PR #7 — F02 eventos em branch paralela](https://github.com/hlruffo/catraca/pull/7) — branch `wave/f02-implementacao-paralela`, commits `8085135` e `be1d59d`.
 
-Os PRs #4 e #5 não compartilham commits entre si: ambos partem de `076ef76` e cada um traz um commit próprio. Os PRs históricos #1 e #2 permanecem no GitHub, mas não são usados como prova da wave paralela porque o PR #2 incorporava o commit `fac28c1` do PR #1. A rastreabilidade completa e a justificativa estão em [`docs/wave-paralela.md`](docs/wave-paralela.md).
+Os PRs #6 e #7 não compartilham commits entre si, ambos alteram arquivos de implementação em `src/` e seus horários se sobrepõem. Os PRs históricos #1, #2, #4 e #5 permanecem no GitHub, mas não são usados como prova da wave corrigida. A rastreabilidade completa está em [`docs/wave-paralela.md`](docs/wave-paralela.md).

@@ -38,6 +38,6 @@
   "integration": {
     "lastRun": "2026-12-04",
     "status": "passed-in-local-compose",
-    "note": "A Wave 1 corrigida foi publicada em branches paralelas independentes: PR #4 para F01 e PR #5 para F02, ambos com parent comum 076ef76 e commits próprios."
+    "note": "A Wave 1 corrigida foi implementada em branches paralelas com produção: PR #6 para F01 e PR #7 para F02, ambos com parent comum 51173aa, dois commits próprios e janela de execução sobreposta."
   }
 }
